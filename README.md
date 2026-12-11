@@ -128,22 +128,6 @@ animator.destroy();                // 移除 SVG 并释放动画资源
 
 `target` 可以是 CSS 选择器或 DOM 元素。再次调用播放方法会从头播放；显示、隐藏或销毁动画会停止当前播放。
 
-## 重新生成数据
-
-数据源包不会随本项目安装。只有需要更新部首表或重新生成全部离线数据时，才临时安装它们：
-
-```bash
-npm install --no-save --package-lock=false cnchar@3.2.6 cnchar-data@1.1.0 cnchar-poly@3.2.6 cnchar-radical@3.2.6 cnchar-words@3.2.6 hanzi-writer-data@2.0.1
-npm run build:data
-npm test
-npm prune --package-lock=false
-```
-
-最后一条命令会移除临时安装的数据源包。日常使用、测试和打包均不需要安装这些依赖。
-
-## 自动发布
-
-项目提供基于 Trusted Publishing 的 GitHub Actions 工作流。配置方法和版本发布步骤见 [docs/publishing.md](./docs/publishing.md)。
 
 ## 数据来源与许可
 

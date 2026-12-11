@@ -44,6 +44,7 @@
   ],
   "scripts": {
     "build:data": "node scripts/build-data.mjs",
+    "build:pinyin": "node scripts/refresh-pinyin.mjs",
     "test": "node --test",
     "prepack": "npm test"
   },

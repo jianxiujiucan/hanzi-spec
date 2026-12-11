@@ -2,6 +2,7 @@ import { readdir, readFile, mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { readPinyin } from './cnchar-pinyin.mjs';
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -10,7 +11,7 @@ const chunkDir = path.join(dataDir, 'chunks');
 const chunkSize = 100;
 
 const cnchar = require('cnchar');
-for (const plugin of ['cnchar-poly', 'cnchar-radical', 'cnchar-words']) {
+for (const plugin of ['cnchar-radical', 'cnchar-words']) {
   cnchar.use(require(plugin));
 }
 
@@ -52,17 +53,11 @@ for (let offset = 0; offset < sortedCharacters.length; offset += chunkSize) {
     const writer = await readOptionalJson(path.join(writerDir, `${char}.json`));
     const explanations = await readOptionalJson(path.join(explanationDir, `${char}.json`));
     const radical = cnchar.radical(char)[0];
-    const rawPinyin = cnchar.spell(char, 'array', 'tone', 'low', 'poly')[0];
-    const pinyin = !rawPinyin || rawPinyin === char
-      ? []
-      : rawPinyin.startsWith('(')
-        ? rawPinyin.slice(1, -1).split('|')
-        : [rawPinyin];
 
     index[char] = chunkNumber;
     records[char] = {
       char,
-      pinyin,
+      pinyin: readPinyin(char),
       strokes: writer?.strokes ?? [],
       medians: writer?.medians ?? [],
       strokeCount: writer?.strokes.length ?? 0,

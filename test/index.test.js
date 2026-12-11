@@ -15,6 +15,21 @@ test('returns all readings and consistent stroke data', async () => {
   assert.ok(result.words.includes('重要'));
 });
 
+test('returns multiple readings for common polyphonic characters', async () => {
+  const expected = {
+    长: ['cháng', 'zhǎng'],
+    乐: ['lè', 'yuè'],
+    行: ['xíng', 'háng', 'hàng', 'héng'],
+    朝: ['cháo', 'zhāo'],
+    藏: ['cáng', 'zàng'],
+    血: ['xuè', 'xiě'],
+  };
+
+  for (const [char, pinyin] of Object.entries(expected)) {
+    assert.deepEqual((await getCharInfo(char)).pinyin, pinyin, char);
+  }
+});
+
 test('the local radical table takes precedence', async () => {
   const custom = await getCharInfo('好');
   assert.equal(custom.radical, '女');
