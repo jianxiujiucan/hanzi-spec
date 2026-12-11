@@ -1,0 +1,4 @@
+node_modules/
+*.tgz
+.DS_Store
+hanzi-spec-0.1.0.tgz

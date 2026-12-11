@@ -1,0 +1,41 @@
+{
+  "name": "hanzi-spec",
+  "version": "0.1.0",
+  "description": "离线汉字读音、笔顺、结构、组词和释义查询；部首依据 GF 0011—2009 与 GF 0012—2009 规范整理",
+  "keywords": [
+    "chinese",
+    "hanzi",
+    "pinyin",
+    "radical",
+    "stroke"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.cjs",
+  "module": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js",
+      "require": "./src/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "data",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses"
+  ],
+  "scripts": {
+    "build:data": "node scripts/build-data.mjs",
+    "test": "node --test",
+    "prepack": "npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
