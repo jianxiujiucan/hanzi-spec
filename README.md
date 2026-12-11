@@ -141,6 +141,10 @@ npm prune --package-lock=false
 
 最后一条命令会移除临时安装的数据源包。日常使用、测试和打包均不需要安装这些依赖。
 
+## 自动发布
+
+项目提供基于 Trusted Publishing 的 GitHub Actions 工作流。配置方法和版本发布步骤见 [docs/publishing.md](./docs/publishing.md)。
+
 ## 数据来源与许可
 
 - 读音、结构、组词及备用部首：cnchar 及对应插件。
