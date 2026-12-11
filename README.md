@@ -2,6 +2,10 @@
 
 本包的部首数据依据教育部、国家语委于 2009 年发布的 **GF 0011—2009《汉字部首表》**（201 个主部首）及 **GF 0012—2009《GB 13000.1 字符集汉字部首归部规范》** 整理与归部，为汉字提供更加规范、统一、可靠的部首查询结果。
 
+## 在线示例
+
+访问 [hanzi-spec 示例网站](https://jianxiujiucan.cn/hanzi-spec-demo)，在线体验汉字读音、部首、笔顺动画及其他查询功能。
+
 ## 部首规范示例
 
 依据 GF 0012—2009 归部时，部分汉字的部首与常见库采用的康熙归部结果不同，例如：
@@ -61,7 +65,7 @@ getCharInfo('好').then(console.log);
 | `strokeCount` | `number` | 笔画数，始终等于 `strokes.length` |
 | `structure` | `string` | 汉字结构，如“左右结构” |
 | `words` | `string[]` | 包含该字的词组，已去重 |
-| `radical` | `string` | 部首，优先使用项目中的 `部首.json` |
+| `radical` | `string` | 部首，参考 GF 0011—2009《汉字部首表》 |
 | `explanation` | `string` | 该单字的释义；源数据缺少单字释义时为空字符串 |
 
 `strokes` 和 `medians` 使用 Hanzi Writer 的 `1024 × 1024` 坐标系，Y 轴向上。一个 path 对应一笔，可直接生成 SVG：
