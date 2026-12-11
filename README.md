@@ -79,7 +79,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><g 
 
 ## 笔顺动画
 
-包内提供基于原生 SVG 和 Web Animations API 的笔顺动画，**不需要安装 hanzi-writer**。该功能用于浏览器环境，普通数据查询仍支持 Node.js。
+包内提供基于原生 SVG 和 Web Animations API 的笔顺动画。该功能用于浏览器环境，普通数据查询仍支持 Node.js。
 
 先在 HTML 中添加容器和控制按钮：
 
