@@ -5,9 +5,12 @@ import test from 'node:test';
 import { getCharInfo } from '../src/index.js';
 
 const require = createRequire(import.meta.url);
-const customRadicals = JSON.parse(
-  await readFile(new URL('../部首.json', import.meta.url), 'utf8'),
-);
+const customRadicals = await readFile(new URL('../部首.json', import.meta.url), 'utf8')
+  .then(JSON.parse)
+  .catch((error) => {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  });
 
 test('returns all readings and consistent stroke data', async () => {
   const result = await getCharInfo('重');
@@ -41,7 +44,9 @@ test('the local radical table takes precedence', async () => {
   assert.equal((await getCharInfo('我')).radical, '丿');
 });
 
-test('every custom radical mapping matches the generated data', async () => {
+test('every custom radical mapping matches the generated data', {
+  skip: customRadicals === null ? 'Private radical source is not available' : false,
+}, async () => {
   for (const [char, radical] of Object.entries(customRadicals)) {
     assert.equal((await getCharInfo(char))?.radical, radical, char);
   }

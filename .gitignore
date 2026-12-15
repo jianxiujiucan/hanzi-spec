@@ -3,4 +3,5 @@ node_modules/
 .DS_Store
 .cache/
 local-data/
+/部首.json
 hanzi-spec-0.1.0.tgz
