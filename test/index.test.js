@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { getCharInfo } from '../src/index.js';
 
 const require = createRequire(import.meta.url);
+const customRadicals = JSON.parse(
+  await readFile(new URL('../部首.json', import.meta.url), 'utf8'),
+);
 
 test('returns all readings and consistent stroke data', async () => {
   const result = await getCharInfo('重');
@@ -35,6 +39,12 @@ test('the local radical table takes precedence', async () => {
   assert.equal(custom.radical, '女');
   assert.equal(custom.structure, '左右结构');
   assert.equal((await getCharInfo('我')).radical, '丿');
+});
+
+test('every custom radical mapping matches the generated data', async () => {
+  for (const [char, radical] of Object.entries(customRadicals)) {
+    assert.equal((await getCharInfo(char))?.radical, radical, char);
+  }
 });
 
 test('falls back to the cnchar radical when the custom table has no entry', async () => {

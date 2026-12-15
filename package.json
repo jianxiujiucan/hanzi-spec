@@ -48,6 +48,7 @@
     "import:bnu-explanations": "node scripts/import-bnu-explanations.mjs",
     "import:dictionary": "node scripts/import-hamster-dictionary.mjs",
     "build:pinyin": "node scripts/refresh-pinyin.mjs",
+    "build:radicals": "node scripts/refresh-radicals.mjs",
     "test": "node --test",
     "prepack": "npm test"
   },
