@@ -11,6 +11,18 @@ These projects are licensed under the MIT License. The license text is preserved
 in `licenses/CNCHAR-MIT.txt`. Generated pronunciation, structure, word,
 explanation and fallback-radical data remains attributed to these projects.
 
+## Hamster Note Chinese dictionary data
+
+Common-character explanations and supplementary word associations are derived
+from `@hamster-note/dictionary` 0.1.1-beta.2, using its `chinese-dictionary` and
+`chinese-dictionary-words` packs. Upstream project:
+https://github.com/mapull/chinese-dictionary.
+
+The upstream snapshot combines data from multiple sources, and its complete
+license chain is not established for every entry. The original notice is
+preserved in `licenses/HAMSTER-DICTIONARY-NOTICES.md`. Commercial distribution
+requires an independent review of attribution, share-alike, and source rights.
+
 ## hanzi-writer-data
 
 Copyright (C) 1999 Arphic Technology Co., Ltd.

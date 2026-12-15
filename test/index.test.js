@@ -42,10 +42,16 @@ test('falls back to the cnchar radical when the custom table has no entry', asyn
   assert.equal(result.radical, '一');
 });
 
-test('uses only the single-character explanation from cnchar-data', async () => {
-  const result = await getCharInfo('与');
-  assert.ok(result.explanation.length > 0);
-  assert.equal((await getCharInfo('重')).explanation, '');
+test('keeps explanation empty when no source provides one', async () => {
+  assert.equal((await getCharInfo('⺀')).explanation, '');
+});
+
+test('includes common-character definitions and expanded words', async () => {
+  const result = await getCharInfo('学');
+  assert.ok(result.explanation.includes('本义:学习'));
+  assert.ok(result.explanation.includes('模仿。'));
+  assert.ok(result.words.includes('学习'));
+  assert.ok(result.words.includes('学生'));
 });
 
 test('returns null for unsupported characters', async () => {

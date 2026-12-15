@@ -44,6 +44,9 @@
   ],
   "scripts": {
     "build:data": "node scripts/build-data.mjs",
+    "build:explanations": "node scripts/refresh-explanations.mjs",
+    "import:bnu-explanations": "node scripts/import-bnu-explanations.mjs",
+    "import:dictionary": "node scripts/import-hamster-dictionary.mjs",
     "build:pinyin": "node scripts/refresh-pinyin.mjs",
     "test": "node --test",
     "prepack": "npm test"

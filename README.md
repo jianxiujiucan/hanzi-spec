@@ -135,10 +135,11 @@ animator.destroy();                // 移除 SVG 并释放动画资源
 
 ## 数据来源与许可
 
-- 读音、结构、组词及备用部首：cnchar 及对应插件。
-- 单字释义：cnchar-data，仅提取单字段，不包含其在线请求功能。
+- 读音、结构、基础组词及备用部首：cnchar 及对应插件。
+- 其他单字释义：cnchar-data，仅提取单字段，不包含其在线请求功能。
+- 常用 3500 字中文释义及扩充组词：`@hamster-note/dictionary` 的 `chinese-dictionary` 与 `chinese-dictionary-words` 数据。
 - 笔顺与中线：hanzi-writer-data / Make Me a Hanzi。
 
 详见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) 和 `licenses` 目录。
 
-注意：上游 `cnchar-explain` 资源以词条释义为主，并未为每个字提供单字释义。本包不会把其他词条的释义冒充单字释义，因此部分字的 `explanation` 会为空字符串。
+释义数据来自不同来源；数据源未提供单字释义的字符，其 `explanation` 会为空字符串。词典数据的上游来源及授权链说明见第三方声明，商业使用或再分发前请完成相应审核。
